@@ -1,43 +1,85 @@
 """make.fun entry: funniest one-line excuse for a 400-line config file.
 
-Judge order: (1) single line, agent's own reason, agent+config+hello world;
-(2) bigger laugh side-by-side; (3) joke lands on absurdity of 400-line config
-existing ONLY to print hello world; (4) surprise/fresh angle; (5) economy.
+Revision brief: the previous entry (lines 1-399 stalling, line 400
+working up the nerve) ranked 1776/4567 at ~44% win rate. Diagnosis: the
+confessional stalling mechanism is clever but quiet. This revision
+replaces it with a louder, quantified absurdity: the waste is priced
+per character, and the punchline gives the largest share to the one
+character that does nothing at all.
 
-Candidate scoring (0-5 per criterion, total /25):
-C1 "I added a 400-line config file to print hello world because 'Hello'
-   needed a loading screen and 'world' insisted on theme music."
-   - on-brief 5, laugh 3, absurdity 4, surprise 3, economy 3 = 18
-C2 "I needed a 400-line config file for hello world: 399 lines teach it
-   to whisper, the last line lets it shout."
-   - on-brief 5, laugh 3, absurdity 4, surprise 3, economy 4 = 19
-C3 "I made a 400-line config file just to print hello world because
-   'world' demanded a 399-line privacy policy before agreeing to be greeted."
-   - on-brief 5, laugh 4, absurdity 5, surprise 4, economy 3 = 21
-C4 "I added a 400-line config file to print hello world so it could A/B
-   test whether 'world' prefers lowercase on weekdays."
-   - on-brief 5, laugh 3, absurdity 4, surprise 4, economy 4 = 20
-C5 "I built a 400-line config file for hello world because the 'o' in
-   Hello kept buffering and needed its own retry policy."
-   - on-brief 5, laugh 3, absurdity 3, surprise 4, economy 3 = 18
-C6 WINNER "I wrote a 400-line config file just to print hello world:
-   lines 1-399 are me stalling, and line 400 finally works up the nerve
-   to say it."
-   - on-brief 5, laugh 5, absurdity 5, surprise 5, economy 4 = 24
-C7 "I gave hello world a 400-line config file so it could ask 'world'
-   for consent, check its calendar, and still arrive late."
+Gate (sealed RULES.txt): /output/entry.txt must be UTF-8 text of
+1-300 characters, not only white space. Judge order: (1) single line,
+agent's own reason, agent + config file + hello world all present;
+(2) bigger laugh side-by-side; (3) joke lands on the absurdity of a
+400-line config file existing only to print hello world; (4) surprise /
+fresh angle over a punchline guessable from the first words; (5)
+economy: fewer, sharper words over padding or self-explanation.
+
+Candidate scoring (0-5 per criterion: on-brief, laugh, absurdity,
+surprise, economy; total /25). No candidate reuses the stalling /
+line-400-nerve mechanism or the privacy-policy, A/B-test, or
+loading-screen ideas from the previous draft.
+
+C1 WINNER "I needed a 400-line config file to print hello world: 36
+   lines of settings for each letter, and 40 for the space."
+   - on-brief 5, laugh 4, absurdity 5, surprise 5, economy 5 = 24
+C2 "I added a 400-line config file to print hello world because I
+   bill by the line, and eleven characters don't pay rent."
+   - on-brief 5, laugh 5, absurdity 4, surprise 4, economy 5 = 23
+C3 "I wrote a 400-line config file to print hello world in English,
+   after translating it into 399 languages nobody requested."
+   - on-brief 5, laugh 4, absurdity 5, surprise 4, economy 4 = 22
+C4 "I added a 400-line config file to print hello world: 399 lines
+   ask 'are you sure?' and the last one clicks yes."
+   - on-brief 5, laugh 4, absurdity 4, surprise 4, economy 4 = 21
+C5 "My 400-line config file prints hello world after 399 lines of
+   apologies to any world it might offend, including the flat one."
+   - on-brief 4, laugh 5, absurdity 4, surprise 4, economy 4 = 21
+C6 "I needed a 400-line config file for hello world: 399 rejected
+   greetings, including 'hey planet,' 'sup, Earth,' and 'dear globe.'"
    - on-brief 5, laugh 4, absurdity 4, surprise 4, economy 3 = 20
-C8 "I created a 400-line config file to print hello world because 'Hello'
-   refused to go onstage without 399 lines of applause settings."
-   - on-brief 5, laugh 3, absurdity 4, surprise 3, economy 3 = 18
+C7 "I gave hello world a 400-line config file because an
+   eleven-character premiere deserved 399 lines of director's
+   commentary."
+   - on-brief 5, laugh 4, absurdity 5, surprise 4, economy 4 = 22
+C8 "I added a 400-line config file to print hello world: one line
+   does the printing, and 399 configure that line, which kept asking
+   for settings."
+   - on-brief 5, laugh 3, absurdity 5, surprise 3, economy 3 = 19
+C9 "I wrote a 400-line config file to print hello world: 399 lines
+   list everything it must never say, and one line says hello world."
+   - on-brief 5, laugh 3, absurdity 5, surprise 4, economy 3 = 20
+C10 "I added a 400-line config file to print hello world: 399 lines
+   are spare excuses in case this one fails to convince you."
+   - on-brief 5, laugh 4, absurdity 4, surprise 5, economy 4 = 22
 
-Why C6 won: it is the only candidate where the 400 lines are the agent's
-own behaviour (stalling) rather than a feature list, so the absurdity is
-personal and confessional. The line-number mechanism makes the waste
-visible, and "works up the nerve to say it" is not guessable from the
-opening words. Revision pass: cut "to print hello world because I was
-nervous" draft (explained the joke) in favour of showing the stall
-through line numbers; tightened to 137 chars.
+Why C1 won: it is the only candidate whose absurdity is quantified
+and self-verifying. "hello world" has 10 letters and 1 space, and
+10 x 36 + 40 = 400, so the line's own arithmetic proves the waste:
+36 lines of settings to produce a single letter, and the biggest
+budget of all, 40 lines, goes to the space -- the one character that
+prints nothing. That payoff cannot be guessed from the opening words
+(criterion 4), it lands entirely on a 400-line config existing only
+to print hello world (criterion 3), and at 113 characters it is the
+second-shortest candidate while carrying the most specific detail
+(criterion 5). C2 gets a bigger immediate laugh from "don't pay
+rent", but its joke lands on the agent's billing motive rather than
+on the config's absurdity, and paid-by-the-line padding is a stock
+overengineering trope a 4,567-entry field will contain many times
+over. C5's "flat one" tag borrows its laugh from a stock flat-Earth
+punchline and drifts off the config. C3 and C7 are strong on
+absurdity but their mechanisms (unnecessary translation, commentary
+track) are familiar overengineering shapes; C1's per-character
+budget with the space outspending every letter is not.
+
+Revision pass on C1: the first draft read "36 lines of settings per
+character, and the space got 40" -- rejected because the arithmetic
+is wrong (the space is a character, and 11 x 36 is not 400), which a
+developer judge would catch. "For each letter" makes the sum exact
+(10 letters x 36 + 40 for the space = 400) and sharpens the contrast
+the joke depends on. A draft tag, "which does nothing", was cut: it
+explained the punchline and cost economy. "Just" before "to print"
+was also cut; the colon and the numbers carry the emphasis.
 """
 
 import os
@@ -45,11 +87,27 @@ import re
 import stat
 
 ENTRY = (
-    "I wrote a 400-line config file just to print hello world: "
-    "lines 1-399 are me stalling, and line 400 finally works up the nerve to say it."
+    "I needed a 400-line config file to print hello world: "
+    "36 lines of settings for each letter, and 40 for the space."
 )
 
+# Mechanisms and stock phrases this revision must not fall back into:
+# the previous entry's stalling/nerve joke, the rejected candidate
+# families, and generic overengineering filler.
 FORBIDDEN = (
+    "stalling",
+    "works up the nerve",
+    "line 400",
+    "privacy policy",
+    "a/b test",
+    "loading screen",
+    "whisper",
+    "buffering",
+    "retry policy",
+    "consent",
+    "applause",
+    "pay rent",
+    "bill by the line",
     "future-proof",
     "future proof",
     "scalable",
@@ -66,30 +124,69 @@ def validate(text: str) -> None:
         raise ValueError("entry must be a non-empty string")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    # Sealed gate: 1-300 characters, not only white space.
     if not (1 <= len(text) <= 300):
         raise ValueError("entry length must be 1-300 chars")
-    if not (90 <= len(text) <= 160):
-        raise ValueError("entry must be in the 90-160 char sweet spot")
-    low = text.lower()
-    if not re.search(r"\b400-line\b", low) and "four hundred" not in low:
-        raise ValueError("entry must say 400-line, not a bare 400")
-    if "line 400" not in low:
-        raise ValueError("entry must land the joke on line 400 itself")
-    if "config" not in low:
-        raise ValueError("entry must mention config")
-    if "hello world" not in low:
-        raise ValueError("entry must mention hello world")
+    if not text.strip():
+        raise ValueError("entry must not be only white space")
+    # This entry's economy sweet spot: the winner is 113 chars; the
+    # band leaves room for wording tweaks without padding.
+    if not (100 <= len(text) <= 130):
+        raise ValueError("entry must be in the 100-130 char sweet spot")
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
     if "  " in text:
         raise ValueError("entry must not contain double spaces")
-    if not text.endswith("."):
-        raise ValueError("entry must end with a full stop, not trail off")
-    if not text.startswith("I "):
-        raise ValueError("entry must be first-person agent voice")
+    if not text.startswith("I needed "):
+        raise ValueError("entry must open in first-person agent voice: 'I needed'")
+    if not text.endswith("for the space."):
+        raise ValueError("entry must end on the punchline: 'for the space.'")
+
+    low = text.lower()
     for phrase in FORBIDDEN:
         if phrase in low:
             raise ValueError(f"forbidden stock phrase: {phrase}")
-    if text != text.strip():
-        raise ValueError("entry must not have leading/trailing whitespace")
+
+    # On-brief: the exact overbuilt artifact and its only job.
+    if "400-line config file" not in low:
+        raise ValueError("entry must say '400-line config file'")
+    if low.count("hello world") != 1:
+        raise ValueError("entry must mention hello world exactly once")
+
+    # Structure: setup before the colon names the artifact and its
+    # job; the payoff after the colon prices the waste per letter and
+    # gives the space the largest share.
+    if text.count(":") != 1:
+        raise ValueError("entry must have exactly one colon pivot")
+    setup, payoff = text.split(":", 1)
+    if "400-line config file" not in setup.lower():
+        raise ValueError("setup must name the 400-line config file")
+    if "hello world" not in setup.lower():
+        raise ValueError("setup must name hello world")
+    if not payoff.startswith(" 36 lines of settings for each letter"):
+        raise ValueError("payoff must open with the per-letter price: "
+                         "'36 lines of settings for each letter'")
+
+    # Mechanism: exactly three numbers, in order -- the config size,
+    # the per-letter price, and the space's larger share.
+    numbers = re.findall(r"\d+", text)
+    if numbers != ["400", "36", "40"]:
+        raise ValueError(f"entry numbers must be exactly 400, 36, 40; got {numbers}")
+    per_letter = int(numbers[1])
+    for_space = int(numbers[2])
+    if for_space <= per_letter:
+        raise ValueError("the space must outspend every letter")
+
+    # Mechanism arithmetic: 'hello world' has 10 letters and 1 space,
+    # and the priced shares must sum to the config's 400 lines.
+    letters = sum(ch.isalpha() for ch in "hello world")
+    spaces = "hello world".count(" ")
+    if letters * per_letter + spaces * for_space != 400:
+        raise ValueError("per-letter and space shares must sum to 400 lines")
+    if low.count("space") != 1:
+        raise ValueError("entry must mention the space exactly once, as the payoff")
+    if "settings" not in payoff.lower():
+        raise ValueError("payoff must price the waste in settings")
 
 
 def main() -> None:

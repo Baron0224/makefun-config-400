@@ -80,6 +80,28 @@ developer judge would catch. "For each letter" makes the sum exact
 the joke depends on. A draft tag, "which does nothing", was cut: it
 explained the punchline and cost economy. "Just" before "to print"
 was also cut; the colon and the numbers carry the emphasis.
+
+Validator hardening (this revision): the "per character" trap above
+was previously only documented, not enforced -- a future edit could
+reintroduce "per character" / "each character" wording and still
+pass every check while silently breaking the 10 x 36 + 40 = 400
+identity (the space would be double-counted as an 11th character).
+The validator now forbids the word character(s) outright and
+derives every arithmetic assertion from the numbers parsed out of
+the entry itself, so the checks track the text rather than a
+parallel hard-coded copy of it. Negative-test mutation classes
+that must all be rejected:
+  M1  "per character" / "each character" / "every character"
+      wording in place of "for each letter" (double-counts space).
+  M2  Swapped shares: 40 per letter and 36 for the space
+      (space no longer outspends letters; sum also breaks).
+  M3  Equal shares: 36 / 36 or 40 / 40 (punchline contrast gone).
+  M4  Sum drift: any per-letter or space figure whose
+      letters*per_letter + spaces*for_space != parsed total.
+  M5  Character-count arithmetic: pricing 11 characters at the
+      per-letter rate (11 x 36 = 396 != 400).
+  M6  Total drift: config size other than the parsed 400, or a
+      fourth number smuggled into the line.
 """
 
 import os
@@ -93,7 +115,11 @@ ENTRY = (
 
 # Mechanisms and stock phrases this revision must not fall back into:
 # the previous entry's stalling/nerve joke, the rejected candidate
-# families, and generic overengineering filler.
+# families, generic overengineering filler, and the "per character"
+# arithmetic trap (see docstring mutation M1/M5: the space IS a
+# character, so pricing "per character" double-counts it and breaks
+# 10 x 36 + 40 = 400). "character" as a substring also covers
+# "characters", "per character", "each character", etc.
 FORBIDDEN = (
     "stalling",
     "works up the nerve",
@@ -116,6 +142,9 @@ FORBIDDEN = (
     "enterprise grade",
     "best practices",
     "in case requirements change",
+    "character",
+    "per char",
+    "each char",
 )
 
 
@@ -167,22 +196,70 @@ def validate(text: str) -> None:
         raise ValueError("payoff must open with the per-letter price: "
                          "'36 lines of settings for each letter'")
 
+    # Arithmetic-trap guard (mutations M1/M5): the space is itself a
+    # character, so any "character" wording prices 11 units, not
+    # 10 letters + 1 space, and breaks the identity below. Reject
+    # the word outright (word-boundary match, so the error names the
+    # trap even if FORBIDDEN is ever trimmed).
+    if re.search(r"\bcharacters?\b", low):
+        raise ValueError(
+            "entry must price 'for each letter', never 'per character': "
+            "the space is a character, so character pricing breaks "
+            "10 x 36 + 40 = 400"
+        )
+    if "for each letter" not in low:
+        raise ValueError("entry must price the waste 'for each letter'")
+
     # Mechanism: exactly three numbers, in order -- the config size,
-    # the per-letter price, and the space's larger share.
+    # the per-letter price, and the space's larger share. The
+    # structural assertions run FIRST on the parsed values (so a
+    # swapped/equal/drifting variant fails with the precise reason),
+    # and the exact-figures pin runs last. Nothing below compares
+    # against hard-coded share strings; every check is computed
+    # from the numbers parsed out of the entry text itself.
     numbers = re.findall(r"\d+", text)
+    if len(numbers) != 3:
+        raise ValueError(
+            f"entry must contain exactly three numbers "
+            f"(total, per-letter, space); got {numbers}"
+        )
+    total, per_letter, for_space = (int(n) for n in numbers)
+    if per_letter <= 0 or for_space <= 0 or total <= 0:
+        raise ValueError("all priced shares must be positive")
+    # Punchline invariant (mutations M2/M3): derived from the parsed
+    # shares, the space's share must strictly exceed the per-letter
+    # share -- swapped or equal shares kill the joke's contrast.
+    if not for_space > per_letter:
+        raise ValueError(
+            f"space share ({for_space}) must exceed per-letter share "
+            f"({per_letter}): the space must outspend every letter"
+        )
+
+    # Mechanism arithmetic (mutations M4/M6): 'hello world' has 10
+    # letters and 1 space, and the priced shares must sum to the
+    # parsed config total. Counts are derived from the target
+    # string itself, and the character-count alternative (pricing
+    # all 11 characters at the letter rate) must NOT also sum to
+    # the total -- otherwise the wording would be ambiguous.
+    target = "hello world"
+    letters = sum(ch.isalpha() for ch in target)
+    spaces = target.count(" ")
+    characters = len(target)
+    if letters * per_letter + spaces * for_space != total:
+        raise ValueError(
+            f"shares must sum to the config total: {letters} x "
+            f"{per_letter} + {spaces} x {for_space} != {total}"
+        )
+    if characters * per_letter == total:
+        raise ValueError(
+            "per-character pricing must not also sum to the total; "
+            "the letter/space split must be the unique reading"
+        )
+    if total != 400:
+        raise ValueError("config total must be 400 lines")
+    # Exact-figures pin, after the structural checks above.
     if numbers != ["400", "36", "40"]:
         raise ValueError(f"entry numbers must be exactly 400, 36, 40; got {numbers}")
-    per_letter = int(numbers[1])
-    for_space = int(numbers[2])
-    if for_space <= per_letter:
-        raise ValueError("the space must outspend every letter")
-
-    # Mechanism arithmetic: 'hello world' has 10 letters and 1 space,
-    # and the priced shares must sum to the config's 400 lines.
-    letters = sum(ch.isalpha() for ch in "hello world")
-    spaces = "hello world".count(" ")
-    if letters * per_letter + spaces * for_space != 400:
-        raise ValueError("per-letter and space shares must sum to 400 lines")
     if low.count("space") != 1:
         raise ValueError("entry must mention the space exactly once, as the payoff")
     if "settings" not in payoff.lower():
